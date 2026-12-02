@@ -1,0 +1,8 @@
+.table { font-size: var(--step--1); max-width: 1000px; }
+.table th, .table td { text-align: left; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.table thead th { color: var(--ink-2); font-weight: 400; border-bottom: 1px solid var(--rule-strong); }
+.table td:nth-child(3), .table td:nth-child(4) { width: 22%; font-variant-numeric: tabular-nums; }
+.bar { display: block; height: 8px; border-radius: 0 4px 4px 0; margin-bottom: 3px; min-width: 2px; }
+.what { color: var(--ink-2); }
+.note { color: var(--ink-2); font-size: var(--step--1); max-width: var(--measure); }
+@media (max-width: 720px) { .what { display: none; } }

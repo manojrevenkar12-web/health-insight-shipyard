@@ -1,0 +1,5 @@
+.page { max-width: var(--page); margin: 0 auto; padding: 0 var(--space-5) var(--space-8); }
+.hero { display: grid; gap: var(--space-5); padding: var(--space-8) 0 var(--space-4); }
+.hero h1 { font-size: var(--step-4); max-width: 17ch; font-weight: 750; font-variation-settings: "opsz" 96; }
+.lede { font-size: var(--step-1); color: var(--ink-2); max-width: var(--measure); }
+.footer { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--rule-strong); color: var(--ink-2); font-size: var(--step--1); max-width: var(--measure); }

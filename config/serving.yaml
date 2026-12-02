@@ -1,0 +1,8 @@
+# In-app insights: the user opens a screen and waits for an AI insight with a chart.
+requests: 20000
+modes: [blocking_large, streaming_large, streaming_small_ft, pregenerated_cache]
+cache_hit_share: 0.78                # pregenerated on app open for the screens a user is likely to visit
+cache_lookup_ms: 45
+render_first_widget_tokens: 40       # tokens needed before the first card can render when streaming
+constrained_decoding_invalid: 0.001  # schema-invalid share when the serving stack enforces the JSON schema
+slo_first_content_ms: 1200

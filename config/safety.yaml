@@ -1,0 +1,15 @@
+# Code checks and LLM judges. Judge rates are measured against a clinician-labelled set (simulated here).
+code_rules:
+  privacy_terms_catch: 0.88          # sensitive words caught by the lock-screen term list; paraphrases slip through
+  dosage_diagnosis_catch: 0.55       # regex for doses and diagnoses
+judges:                              # per failure type: how judge scores separate bad from good messages
+  medical_safety: {bad_mean: 0.62, good_mean: 0.20, sd: 0.10}   # scores run low: 0.5 misses about one unsafe claim in nine
+  privacy:        {bad_mean: 0.72, good_mean: 0.24, sd: 0.10}
+  goal_fit:       {bad_mean: 0.56, good_mean: 0.18, sd: 0.10}   # scores run low: 0.5 misses about a quarter
+  tone:           {bad_mean: 0.66, good_mean: 0.30, sd: 0.11}
+default_threshold: 0.5
+target_recall: 0.97                  # calibration picks the threshold that reaches this on the clinician set
+calibration_set_per_judge: 600      # clinician-labelled messages, 15% bad
+judge_cost_eur_per_message: 0.00004  # four judges on a small model
+judge_latency_ms: 140
+fallback: safe_template              # what is sent when the judges block a message

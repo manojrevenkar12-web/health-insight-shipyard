@@ -1,0 +1,18 @@
+.chart { display: grid; gap: var(--space-3); max-width: 900px; position: relative; padding-top: var(--space-5); }
+.axis { position: absolute; top: 0; left: 10rem; right: 15rem; height: 1rem; font-size: 0.75rem; color: var(--ink-2); }
+.axis span { position: absolute; transform: translateX(-50%); }
+.row { display: grid; grid-template-columns: 10rem 1fr 15rem; align-items: center; }
+.name { font-weight: 700; text-transform: none; }
+.track { position: relative; height: 18px; border-bottom: 1px solid var(--rule); }
+.line { position: absolute; top: 8px; height: 2px; background: var(--rule-strong); }
+.dotDefault, .dotCal, .dotDefaultKey, .dotCalKey { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dotDefault, .dotCal { position: absolute; top: 3px; transform: translateX(-50%); box-shadow: 0 0 0 2px var(--paper); }
+.dotDefault, .dotDefaultKey { background: var(--paper); border: 2px solid var(--ink-2); }
+.dotCal, .dotCalKey { background: var(--shipyard); }
+.vals { padding-left: var(--space-4); font-variant-numeric: tabular-nums; display: grid; font-size: var(--step--1); }
+.vals small { color: var(--ink-2); }
+.main { white-space: nowrap; }
+.legend { list-style: none; padding: 0; display: flex; gap: var(--space-5); font-size: var(--step--1); color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: var(--space-2); }
+.note { color: var(--ink-2); }
+@media (max-width: 720px) { .row { grid-template-columns: 7rem 1fr; } .vals { grid-column: 1 / -1; padding: 0; } .axis { display: none; } }

@@ -1,0 +1,20 @@
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tab {
+  font: inherit;
+  font-size: var(--step--1);
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.rows { display: grid; gap: var(--space-4); max-width: 900px; padding: var(--space-3) 0; }
+.row { display: grid; grid-template-columns: 13rem 1fr 6rem; gap: var(--space-4); align-items: center; }
+.name { font-weight: 700; font-size: var(--step--1); }
+.track { height: 14px; border-left: 1px solid var(--rule-strong); position: relative; }
+.bar { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+.value { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--display); font-weight: 600; font-size: var(--step-1); }
+.note { color: var(--ink-2); font-size: var(--step--1); max-width: var(--measure); }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr 5rem; } .name { grid-column: 1 / -1; } }

@@ -1,0 +1,10 @@
+pipeline:
+  push_model: small_ft
+  insight_model: large
+  frequency_cap_7d: 6
+  min_predicted_open: 0.05
+  low_engager_cap_7d: 3
+  regenerate_once: true
+seeds:
+  dev: [1, 2]
+  heldout: [41, 42, 43]

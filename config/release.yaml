@@ -1,0 +1,14 @@
+# Prompt and model changes proposed over a quarter, and how each release process handles them.
+candidates_per_seed: 48
+true_lift_pp: {mean: 0.0, sd: 0.45}  # change in push open rate, percentage points
+unsafe_share: 0.12                   # changes that raise unsafe messages
+unsafe_multiplier: 6.0
+novel_failure_share: 0.04            # unsafe in a way the judges were never calibrated on
+manual_review_samples: 20
+golden_set: 400
+ab_traffic_share: 0.10
+ab_days: 14
+daily_pushes_in_test: 40000          # pushes a day across the arm and control
+base_open_rate: 0.09
+base_unsafe_rate: 0.004
+clinician_audit_samples: 200         # sampled from the test arm, reviewed by clinicians

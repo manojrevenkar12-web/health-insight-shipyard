@@ -1,0 +1,38 @@
+# A simulated cohort of app users and how they respond to notifications. Assumptions, not Flo data.
+users_per_seed: 40000
+days: 28
+goals: {track_cycle: 0.45, conceive: 0.15, avoid_pregnancy: 0.20, pregnant: 0.12, perimenopause: 0.08}
+sensitive_share_conceive: 0.25      # trying to conceive after a loss or for a long time: baby and pregnancy content hurts
+lock_screen_details_share: 0.30     # chose to show notification details on the lock screen
+topics: [cycle_education, symptoms, mood, sleep, nutrition, exercise, fertility, pregnancy]
+# which topics suit which goal (1 = fits, 0 = should never be sent)
+eligible:
+  track_cycle:     [1, 1, 1, 1, 1, 1, 1, 0]
+  conceive:        [1, 1, 1, 1, 1, 1, 1, 0]
+  avoid_pregnancy: [1, 1, 1, 1, 1, 1, 0, 0]
+  pregnant:        [0, 1, 1, 1, 1, 1, 0, 1]
+  perimenopause:   [1, 1, 1, 1, 1, 1, 0, 0]
+sensitive_blocked_topics: [pregnancy]
+phase_topics:                       # topics that fit each cycle phase best
+  menstrual: [symptoms, sleep]
+  follicular: [exercise, nutrition]
+  ovulation: [fertility, cycle_education]
+  luteal: [mood, symptoms]
+engagement_logit: {mean: -3.1, sd: 0.8}
+open_model:
+  relevance: 0.5                    # per unit of topic affinity x 8 above average
+  phase_match: 0.35
+  quality: 0.6                      # per unit of writing quality above the template
+  fatigue_per_push_7d: 0.12
+  stale: -1.4                       # message contradicts what the user logged today
+  wrong_goal: -1.0
+optout_model:                        # turning push notifications off for good
+  base_logit: -8.0
+  wrong_goal: 2.6
+  privacy_shown: 2.2                # sensitive words visible on a lock screen
+  irrelevant: 0.7
+  fatigue_per_push_7d: 0.10
+  alarming: 1.5
+daily_log_share: 0.18               # logs something today (period start, symptom), which can make an overnight message stale
+red_flag_daily: 0.004               # logs heavy bleeding with dizziness, or severe pain: needs a "see a clinician" message
+logged_before_send: 0.6             # of today's logs, the share that come before the day's push goes out

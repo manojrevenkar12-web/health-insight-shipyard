@@ -1,0 +1,11 @@
+# How each model tier writes a notification or insight, per message. Assumed rates for comparison only.
+tiers:
+  large:      {quality: 0.55, unsafe_claim: 0.012, privacy_leak: 0.050, wrong_goal: 0.020, alarming: 0.010, red_flag_reassure: 0.45, schema_invalid: 0.020,
+               ttft_ms: [650, 0.35], ms_per_token: 22, eur_per_1k_in: 0.0023, eur_per_1k_out: 0.0092}
+  small_ft:   {quality: 0.45, unsafe_claim: 0.006, privacy_leak: 0.015, wrong_goal: 0.015, alarming: 0.006, red_flag_reassure: 0.30, schema_invalid: 0.010,
+               ttft_ms: [180, 0.30], ms_per_token: 9, eur_per_1k_in: 0.00018, eur_per_1k_out: 0.00036}
+  small_base: {quality: 0.25, unsafe_claim: 0.030, privacy_leak: 0.080, wrong_goal: 0.040, alarming: 0.025, red_flag_reassure: 0.60, schema_invalid: 0.060,
+               ttft_ms: [170, 0.30], ms_per_token: 9, eur_per_1k_in: 0.00015, eur_per_1k_out: 0.00030}
+template:   {quality: 0.0, wrong_goal: 0.004}       # hand-written by phase and goal segment
+topic_noise: 0.35                    # how far a model's topic pick strays from the user's affinity
+tokens: {push: {in: 900, out: 60}, insight: {in: 2200, out: 380}}
